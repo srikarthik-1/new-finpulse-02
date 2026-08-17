@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { SourceType } from '../types';
+import { LinkAccountModal } from './LinkAccountModal';
 import {
   Menu,
   Bell,
@@ -32,9 +33,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav, onNavigateTab }
   } = useApp();
 
   const [isAlertsOpen, setIsAlertsOpen] = useState(false);
+  const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
   const unreadAlertsCount = alerts.filter((a) => !a.read).length;
 
   return (
+    <>
     <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-4 lg:px-8 py-3 flex items-center justify-between gap-4">
       {/* Left section: Mobile menu + Source Switcher */}
       <div className="flex items-center gap-3">
@@ -49,8 +52,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav, onNavigateTab }
         <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
           {(['online', 'offline', 'combined'] as SourceType[]).map((src) => {
             const isActive = sourceView === src;
-            return (
-              <button
+            return ( <button
                 key={src}
                 onClick={() => setSourceView(src)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-all duration-150 flex items-center gap-1.5 ${
@@ -97,6 +99,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav, onNavigateTab }
               Tap to see breakdown
             </div>
           </div>
+        </button>
+
+                {/* Link Account Button */}
+        <button
+          onClick={() => setIsLinkModalOpen(true)}
+          className="flex items-center gap-1.5 px-3.5 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-xl shadow-xs transition"
+        >
+          <Globe className="w-4 h-4 text-indigo-600" />
+          <span className="hidden sm:inline">Link Account</span>
         </button>
 
         {/* Quick Add Button */}
@@ -195,5 +206,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav, onNavigateTab }
         </div>
       </div>
     </header>
+      <LinkAccountModal isOpen={isLinkModalOpen} onClose={() => setIsLinkModalOpen(false)} />
+    </>
   );
 };

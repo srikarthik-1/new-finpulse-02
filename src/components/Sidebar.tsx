@@ -1,11 +1,12 @@
 import React from 'react';
-import {
+import { Calendar,
   LayoutDashboard,
   BarChart3,
   Receipt,
   Target,
   PlusCircle,
   MessageSquare,
+  Bell,
   FileCheck2,
   Settings,
   Sparkles,
@@ -15,12 +16,13 @@ import {
 
 export type NavTab =
   | 'dashboard'
+  | 'calendar'
   | 'combined-analysis'
   | 'analytics'
   | 'transactions'
   | 'goals'
   | 'manual-entry'
-  | 'sms-logs'
+  | 'alerts'
   | 'tax'
   | 'aa-sandbox'
   | 'settings'
@@ -41,12 +43,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const navItems = [
     { id: 'dashboard' as NavTab, label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'calendar' as NavTab, label: 'Calendar', icon: Calendar },
     { id: 'combined-analysis' as NavTab, label: 'Combined Banks', icon: Zap, isFlagship: true },
     { id: 'transactions' as NavTab, label: 'Transactions', icon: Receipt },
     { id: 'analytics' as NavTab, label: 'Analytics', icon: BarChart3 },
     { id: 'goals' as NavTab, label: 'Goals', icon: Target },
     { id: 'manual-entry' as NavTab, label: 'Manual Entry', icon: PlusCircle },
-    { id: 'sms-logs' as NavTab, label: 'SMS Logs', icon: MessageSquare },
+    { id: 'alerts' as NavTab, label: 'Alerts & Insights', icon: Bell, isFlagship: true },
     { id: 'tax' as NavTab, label: 'Tax Module', icon: FileCheck2, isFlagship: true },
     { id: 'privacy-center' as NavTab, label: 'Privacy Center', icon: ShieldCheck, isFlagship: true },
     { id: 'aa-sandbox' as NavTab, label: 'AA Sandbox', icon: Sparkles },

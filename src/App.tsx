@@ -6,12 +6,13 @@ import { ExplainableModal } from './components/ExplainableModal';
 import { WhatIsThisModal } from './components/WhatIsThisModal';
 
 import { DashboardPage } from './pages/DashboardPage';
+import { CalendarPage } from './pages/CalendarPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { CombinedAnalysisPage } from './pages/CombinedAnalysisPage';
 import { TransactionsPage } from './pages/TransactionsPage';
 import { GoalsPage } from './pages/GoalsPage';
 import { ManualEntryPage } from './pages/ManualEntryPage';
-import { SmsLogsPage } from './pages/SmsLogsPage';
+import { AlertsPage } from './pages/AlertsPage';
 import { TaxPage } from './pages/TaxPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { AccountAggregatorSandboxPage } from './pages/AccountAggregatorSandboxPage';
@@ -49,12 +50,13 @@ function MainAppContent() {
         {/* Page Content Viewport */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
           {activeTab === 'dashboard' && <DashboardPage onNavigateTab={setActiveTab} />}
+          {activeTab === 'calendar' && <CalendarPage />}
           {activeTab === 'combined-analysis' && <CombinedAnalysisPage />}
           {activeTab === 'analytics' && <AnalyticsPage />}
           {activeTab === 'transactions' && <TransactionsPage />}
           {activeTab === 'goals' && <GoalsPage />}
           {activeTab === 'manual-entry' && <ManualEntryPage />}
-          {activeTab === 'sms-logs' && <SmsLogsPage />}
+          {activeTab === 'alerts' && <AlertsPage />}
           {activeTab === 'tax' && <TaxPage />}
           {activeTab === 'aa-sandbox' && <AccountAggregatorSandboxPage />}
           {activeTab === 'privacy-center' && <PrivacyCenterPage />}

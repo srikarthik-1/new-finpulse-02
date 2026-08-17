@@ -61,6 +61,7 @@ interface AppContextType {
   simulateIncomingSms: (customMsg?: string) => void;
 
   linkedAccounts: LinkedAccount[];
+  addLinkedAccounts: (accounts: LinkedAccount[]) => void;
   revokeConsent: (id: string) => void;
 
   profile: UserProfile;
@@ -150,30 +151,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // 2. Main Collections
   const [transactions, setTransactions] = useState<Transaction[]>(() => {
-    const saved = localStorage.getItem('finpulse_transactions');
+    const saved = localStorage.getItem('finpulse_transactions_v2');
     return saved ? JSON.parse(saved) : [];
   });
 
   const [goals, setGoals] = useState<Goal[]>(() => {
-    const saved = localStorage.getItem('finpulse_goals');
+    const saved = localStorage.getItem('finpulse_goals_v2');
     return saved ? JSON.parse(saved) : [];
   });
 
   const [smsLogs, setSmsLogs] = useState<SmsLog[]>(() => {
-    const saved = localStorage.getItem('finpulse_sms_logs');
+    const saved = localStorage.getItem('finpulse_sms_logs_v2');
     return saved ? JSON.parse(saved) : [];
   });
 
   const [approvedSenders, setApprovedSenders] = useState<string[]>(['HDFCBK', 'SBIUPI', 'ICICIB', 'AXISBK']);
 
-  const [linkedAccounts, setLinkedAccounts] = useState<LinkedAccount[]>(() => {
-    const saved = localStorage.getItem('finpulse_linked_accounts');
+  const [linkedAccounts,
+        setLinkedAccounts] = useState<LinkedAccount[]>(() => {
+    const saved = localStorage.getItem('finpulse_linked_accounts_v2');
     return saved ? JSON.parse(saved) : [];
   });
   const [profile, setProfile] = useState<UserProfile>(INITIAL_USER_PROFILE);
   const [integrations, setIntegrations] = useState<IntegrationsConfig>(INITIAL_INTEGRATIONS_CONFIG);
   const [alerts, setAlerts] = useState<AlertNotification[]>(() => {
-    const saved = localStorage.getItem('finpulse_alerts');
+    const saved = localStorage.getItem('finpulse_alerts_v3');
     return saved ? JSON.parse(saved) : [];
   });
 
@@ -197,23 +199,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Persistence Sync
   useEffect(() => {
-    localStorage.setItem('finpulse_transactions', JSON.stringify(transactions));
+    localStorage.setItem('finpulse_transactions_v2', JSON.stringify(transactions));
   }, [transactions]);
 
   useEffect(() => {
-    localStorage.setItem('finpulse_goals', JSON.stringify(goals));
+    localStorage.setItem('finpulse_goals_v2', JSON.stringify(goals));
   }, [goals]);
 
   useEffect(() => {
-    localStorage.setItem('finpulse_sms_logs', JSON.stringify(smsLogs));
+    localStorage.setItem('finpulse_sms_logs_v2', JSON.stringify(smsLogs));
   }, [smsLogs]);
 
   useEffect(() => {
-    localStorage.setItem('finpulse_linked_accounts', JSON.stringify(linkedAccounts));
+    localStorage.setItem('finpulse_linked_accounts_v2', JSON.stringify(linkedAccounts));
   }, [linkedAccounts]);
 
   useEffect(() => {
-    localStorage.setItem('finpulse_alerts', JSON.stringify(alerts));
+    localStorage.setItem('finpulse_alerts_v3', JSON.stringify(alerts));
   }, [alerts]);
 
   // Recalculate goal spent amounts based on current transactions
@@ -379,6 +381,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setSmsLogs((prev) => [newSms, ...prev]);
   };
 
+  const addLinkedAccounts = (accounts: LinkedAccount[]) => {
+    setLinkedAccounts(prev => [...prev, ...accounts]);
+  };
+
   const revokeConsent = (id: string) => {
     setLinkedAccounts((prev) =>
       prev.map((acc) => (acc.id === id ? { ...acc, consentStatus: 'Revoked' } : acc))
@@ -503,6 +509,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         simulateIncomingSms,
 
         linkedAccounts,
+        addLinkedAccounts,
         revokeConsent,
 
         profile,

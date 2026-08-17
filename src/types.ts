@@ -82,7 +82,7 @@ export interface TaxDeductionLimit {
 
 export interface AlertNotification {
   id: string;
-  type: 'budget' | 'tax' | 'system';
+  type: 'budget' | 'tax' | 'system' | 'insight' | 'festival';
   title: string;
   message: string;
   date: string;
@@ -117,5 +117,8 @@ export interface UserProfile {
   securityPin: string;
   biometricsEnabled: boolean;
   theme: 'light' | 'dark' | 'system';
-  currency: '₹' | '$' | '€' | '£';
+  currency: '₹' | '
+}
+ | '€' | '£';
+  language: string;
 }
